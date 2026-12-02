@@ -1,7 +1,6 @@
 ---
 name: structured-delivery-workflow
 description: Plan, implement, review, and close risky engineering work through a temporary local plan tree.
-disable-model-invocation: true
 ---
 
 # Structured Delivery Workflow

@@ -46,8 +46,10 @@ context's concept; an import does not make matching words part of the importing 
 
 ## Links and changes
 
-Use relative Markdown paths. A local target must resolve inside the source context or one of its direct imports;
-absolute paths and symlink escapes are invalid.
+Use relative paths for repository links. An artifact can cite source code, build files, images and ordinary guides
+anywhere in the repository. A link to a governed Markdown artifact or its catalog requires the owning context to be
+the source context or one of its direct imports. The validator follows symlinks before checking ownership and
+repository containment. It checks file names and heading fragments for both kinds of link.
 
 When a root or import changes, update `.domain-modeling.toml` and every affected inbound link in the same change. Run
 `scripts/validate_doc_links.py` once against the repository root to validate every configured context. The validator

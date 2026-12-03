@@ -279,6 +279,31 @@ root = "codec/docs"
             result.stderr,
         )
 
+    def test_context_can_cite_repository_sources_but_not_an_unimported_artifact(self) -> None:
+        self.write(
+            ".domain-modeling.toml",
+            'version = 1\n[[contexts]]\nname = "game"\nroot = "game/docs"\n'
+            '[[contexts]]\nname = "engine"\nroot = "docs"\n',
+        )
+        self.write("engine/host.rs")
+        self.write("docs/build.md", "# Build\n")
+        self.write("docs/specs/runtime.md", "# Runtime\n")
+        os.symlink(self.root / "docs/specs/runtime.md", self.root / "engine/alias.md")
+        self.write(
+            "game/docs/adr/0001-launch.md",
+            "[host](../../../engine/host.rs)\n"
+            "[guide](../../../docs/build.md#build)\n"
+            "[missing heading](../../../docs/build.md#absent)\n"
+            "[indirect](../../../engine/alias.md)\n",
+        )
+        result = self.run_validator()
+        self.assertEqual(1, result.returncode)
+        self.assertEqual(
+            "game/docs/adr/0001-launch.md:3: anchor does not exist: ../../../docs/build.md#absent\n"
+            "game/docs/adr/0001-launch.md:4: target is outside this context and its imports: ../../../engine/alias.md\n",
+            result.stderr,
+        )
+
     def test_configured_imports_are_not_transitive(self) -> None:
         self.write(
             ".domain-modeling.toml",

@@ -439,7 +439,7 @@ def _catalog_problems(root: Path, repository_root: Path) -> list[Problem]:
 def _link_problems(
     repository_root: Path,
     source_root: Path,
-    allowed_roots: tuple[Path, ...],
+    excluded_artifacts: frozenset[Path] = frozenset(),
 ) -> list[Problem]:
     anchor_cache: dict[Path, set[str]] = {}
     problems: list[Problem] = []
@@ -469,7 +469,7 @@ def _link_problems(
             candidate = Path(os.path.abspath(candidate))
             resolved = candidate.resolve()
 
-            if not any(_is_inside(resolved, root) for root in allowed_roots):
+            if not _is_inside(resolved, repository_root) or resolved in excluded_artifacts:
                 problems.append(
                     Problem(
                         source_name,
@@ -520,21 +520,26 @@ def validate(root: Path) -> list[Problem]:
             [
                 *_identity_problems(source_root, repository_root),
                 *_catalog_problems(source_root, repository_root),
-                *_link_problems(repository_root, source_root, (repository_root,)),
+                *_link_problems(repository_root, source_root),
             ]
         )
 
-    contexts_by_name = {context.name: context for context in contexts}
+    artifacts_by_context = {
+        context.name: {source.resolve() for source in _source_files(context.root)}
+        for context in contexts
+    }
     problems: list[Problem] = []
     for context in contexts:
-        allowed_roots = (
-            context.root,
-            *(contexts_by_name[name].root for name in context.imports),
+        excluded_artifacts = frozenset(
+            path
+            for name, artifacts in artifacts_by_context.items()
+            if name != context.name and name not in context.imports
+            for path in artifacts
         )
         problems.extend(_identity_problems(context.root, repository_root))
         problems.extend(_catalog_problems(context.root, repository_root))
         problems.extend(
-            _link_problems(repository_root, context.root, allowed_roots)
+            _link_problems(repository_root, context.root, excluded_artifacts)
         )
     return sorted(problems)
 

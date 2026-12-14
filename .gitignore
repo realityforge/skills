@@ -5,9 +5,12 @@
 # Skills that Claude manages
 /synced/
 
+# Skills that Claude deletes
+/.trash/
+
 # Idea project configs
 /.idea/
-skills.iml
+/skills.iml
 
 # Ignore any compiled python files
 **/__pycache__/

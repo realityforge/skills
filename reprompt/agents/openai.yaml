@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reprompt"
+  short_description: "Improve the specified prompt and run it."
+policy:
+  allow_implicit_invocation: false

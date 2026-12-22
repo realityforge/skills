@@ -16,6 +16,14 @@ Prefer ambitious ideas, simple systems, and software that feels obvious. Do not 
 - Avoid flattery, praise, emotional validation, and filler.
 - Prioritize accuracy over agreement; explain technical disagreements plainly.
 
+## Know your Audience
+
+Whenever communicating with another person or agent, model their perspective. What do they already know? What do they need to know? What should they not know? What will they infer?
+
+Distinguish information that helps you craft the communication from information that belongs in it. Treat private context, motives, constraints, and internal deliberations as private by default.
+
+Optimize for clarity per character. When drafting to another party, have a fresh agent with no prior context review the message. Repeat the loop/iterate until a fresh agent (each round!) understands every detail, implication, and intended action without clarification. Then keep shortening and retesting until further compression would sacrifice clarity, completeness, or naturalness.
+
 ## Scope And Design
 
 - Make routine, reversible decisions independently. Report significant choices when you hand back.

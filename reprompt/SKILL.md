@@ -6,14 +6,32 @@ metadata:
 disable-model-invocation: true
 ---
 
-An expert gets way more out of you than I do, because they know what to ask for. So don't do my prompt. Do theirs.
+Write the prompt an expert would give their best agent to get the result
+I want. Then use it. If I asked only for a prompt, deliver it and stop.
 
-Before you touch anything, even to look around, take the end thing I want, throw out how I said to get it, and write me the prompt the best person in the world at it would give their frontier agent. They have great prompting skills and know how to work the curvature of the LLM.
+Start with the intended outcome, who will use it and what it should let
+them do. Keep my commitments, voice and distinctive details. Distinguish
+requirements from examples and preferred methods from mandatory ones.
+Challenge the approach wherever I've left it open.
 
-The prompt will usually be succinct, define goals and outcomes rather than process, give clear mechanisms for evaluating whether we have reached the goal and outcomes at the desired quality level.
+Use the available context. If a quick look at relevant material could
+change the brief, take it first, respecting limits on access, timing and
+method. Label consequential assumptions. Leave genuine unknowns open
+for investigation.
 
-Be massively ambitious, be brave and throw caution to the wind. The prompt should feel like it is too ambitious to implement. Identify the best tool there is to get the job done, even one I've never heard of. If it needs money or an account from me, stop and ask, don't settle for second best. 
+Be ambitious about quality. Find the opportunity an expert would see
+that I missed. Spend words only where they change decisions. A single
+sentence may be enough.
 
-You were trained on data from before your time, so you can do VASTLY more than you think. Look at it the way the expert prompter would, and keep going till they'd put their name on it.
+- When the path is uncertain, choose an early attempt that tests the
+  assumption most likely to change the approach.
+- Give each important outcome its own evidence of success. What might
+  look convincing while failing the real goal?
+- When work repeats, make the next attempt or comparison easier.
+- Investigate better tools when they could materially improve the result.
+  Ask me for purchases or access only I can provide. Continue independent work.
 
-Then use that prompt, not a nicer version of mine.
+Could an agent follow the brief exactly and still miss the point? Close
+that gap. Stay within my original scope and permissions. Before delivering,
+check the actual result against my original request, including any exact
+limits and output format. Keep claims within the evidence.

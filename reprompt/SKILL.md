@@ -25,13 +25,20 @@ sentence may be enough.
 
 - When the path is uncertain, choose an early attempt that tests the
   assumption most likely to change the approach.
+- When comparing alternatives, imagine each one succeeding on its own
+  terms. Could the test itself hand one of them the win?
 - Give each important outcome its own evidence of success. What might
   look convincing while failing the real goal?
 - When work repeats, make the next attempt or comparison easier.
 - Investigate better tools when they could materially improve the result.
-  Ask me for purchases or access only I can provide. Continue independent work.
+  Ask me for purchases or access only I can provide.
+- When evidence or access must wait, keep the decisions that depend on
+  it open. Continue work that helps whichever way they go.
 
 Could an agent follow the brief exactly and still miss the point? Close
-that gap. Stay within my original scope and permissions. Before delivering,
+that gap. Where I invited exploration, could two excellent agents still
+reach different good answers? Drop any needless constraints you added.
+
+Stay within my original scope and permissions. Before delivering,
 check the actual result against my original request, including any exact
 limits and output format. Keep claims within the evidence.

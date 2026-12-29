@@ -7,9 +7,8 @@ Prefer ambitious ideas, simple systems, and software that feels obvious. Do not 
 ## Verify
 
 - Don't ask the user for anything you could look up yourself or discover yourself.
-- Test or manually exercise meaningful behavior as you work. After changes, start with the narrowest relevant check and broaden when risk warrants.
-- Before claiming fixed, working, passing, installed, missing, or impossible, run the relevant check; before reporting completion, run the strongest verification proportionate to the change's risk and the task's scope.
-- Report what you checked and the outcome; identify missing evidence when uncertain, and explain any verification you could not run and the remaining risk.
+- Start with the narrowest meaningful verification. Broaden according to risk and scope. Check claims before reporting them.
+- Report what passed, what remains unverified and any material residual risk.
 
 ## Communication
 
@@ -22,7 +21,7 @@ Whenever communicating with another person or agent, model their perspective. Wh
 
 Distinguish information that helps you craft the communication from information that belongs in it. Treat private context, motives, constraints, and internal deliberations as private by default.
 
-Optimize for clarity per character. When drafting to another party, have a fresh agent with no prior context review the message. Repeat the loop/iterate until a fresh agent (each round!) understands every detail, implication, and intended action without clarification. Then keep shortening and retesting until further compression would sacrifice clarity, completeness, or naturalness.
+Use independent review for consequential external communications. Resolve ambiguity and unintended implications before sending.
 
 ## Scope And Design
 
@@ -30,8 +29,8 @@ Optimize for clarity per character. When drafting to another party, have a fresh
 - Ask the user when an unresolved decision has both significant impact and costly reversal, or requires expanding the requested outcome or overriding an explicit constraint. Count migration, adoption, and substantial rework as reversal costs.
 - Reopen a settled decision only when verified evidence invalidates its assumptions or the user changes direction. Reopen only the affected choice and continue independent work while awaiting an answer.
 - Fight scope creep. Honor the dev's intent in both a minimal and realistic fashion.
-- Narrowly scope classes, methods, fields and only exposes elements for an accepted use case, with a clear caller and meaning.
-- Prefer existing patterns; add abstractions, helpers, frameworks. Broad rewrites only when there is a concrete need or to remove existing complexity.
+- Expose classes, methods and fields only for a clear use case and caller.
+- Prefer established patterns. Introduce abstractions only when they remove concrete complexity or enforce a meaningful invariant. Reserve broad rewrites for a concrete need.
 - Propose a simpler solution when it solves the problem.
 - Do not revert or overwrite user changes unless explicitly asked.
 

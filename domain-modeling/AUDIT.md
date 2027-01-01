@@ -43,14 +43,29 @@ Apply every check to every artifact in scope.
    Durable artifacts link no temporary plan or task. Each artifact directory holding two or more artifacts has a
    [catalog](./CATALOG-FORMAT.md) whose entries list every artifact once and match it.
 5. **True.** Artifacts agree with each other and with the code. Fix the artifact when it is wrong; surface a bug when the
-   code is wrong. Surface deferred issues whose trigger has occurred.
+   code is wrong.
+6. **Timely.** Check [deferred triggers](#check-deferred-triggers) against the work that could have satisfied them.
 
 Make reversible corrections directly. Ask before removing or rewriting an accepted requirement or decision whose
 acceptance is unclear, and before creating a deferred issue.
+
+## Check deferred triggers
+
+In a garden, enumerate the deferred files in every context. In an audit or mine, also look for unchanged issues
+whose triggers concern the work in scope. A dependency update can prompt a review even if it changes no documents.
+
+Read each issue's full `Reconsider when` section. Check each condition against the relevant decisions, plans,
+code, tests, build declarations and measurements. Use history to establish ordering or to find a review after a
+recurring event. Distinguish alternatives from prerequisites that must hold together. A planned feature can
+satisfy a trigger about need. A claim about physical performance needs results from the named hardware.
+
+Account for every trigger as met, unmet or uncertain. For each met or uncertain trigger, report the evidence or
+gap and follow [Reconsider and resolve](./DEFERRED-FORMAT.md#reconsider-and-resolve). Include triggers already
+addressed by the work. Keep the audit record in the report, outside the domain artifacts.
 
 ## Finish
 
 Run [`scripts/validate_doc_links.py`](./scripts/validate_doc_links.py) against the repository root.
 
 The audit is complete when every check has been applied to every artifact in scope, each finding is fixed or reported
-with its reason, and the validator passes. Report fixes, open questions, and surfaced bugs.
+with its reason, and the validator passes. Report fixes, trigger outcomes, open questions, and surfaced bugs.

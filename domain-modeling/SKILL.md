@@ -82,4 +82,5 @@ the same change.
 ## Audit, garden, and mine
 
 When asked to audit a change's artifacts, garden every artifact, or mine code for domain concepts, read
-[AUDIT.md](./AUDIT.md) and run it.
+[AUDIT.md](./AUDIT.md) and run it. A garden includes checking every deferred trigger against the repository,
+even when the issue and its links look current.

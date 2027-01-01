@@ -79,11 +79,17 @@ Capture is complete when the record is unique, neutral, non-blocking, uses estab
 
 ## Reconsider and resolve
 
-Before making a consequential decision, search deferred issues for the same subject. Surface a relevant issue when a recorded trigger has occurred; reconsideration and resolution remain the user's decisions.
+Before making a consequential decision, search deferred issues for the same subject. Surface a met trigger with
+its evidence and the question it reopens. The user owns the decision. When asked to reconsider, check what the
+evidence establishes and whether an accepted decision already answers the question.
 
-- If the question remains premature, update `Why deferred` and `Reconsider when` with the new evidence and next trigger.
+- If the question is ready for a decision, present the remaining choice and its consequences. Keep it visible
+  until decided. Do not move the trigger forward to hide an outstanding decision.
+- If the question remains premature, explain the missing evidence in `Why deferred` and state the next observable
+  trigger in `Reconsider when`. Retain recurring checks, such as reviewing support after each compiler upgrade.
+- If only part is settled, transfer that conclusion to its owner and narrow the issue to the unresolved question.
 - If new evidence arises before a trigger, update the existing record only when that evidence changes useful context, the deferral reason, or the trigger.
 - If the question is resolved, transfer every durable conclusion and rationale to the appropriate canonical artifact, replace or remove backlinks, then delete the deferred issue.
 
-File existence is the active status. Delete resolved files after transferring durable outcomes; repository history
-provides recovery.
+Update the [catalog](./CATALOG-FORMAT.md) whenever the question, trigger or file changes. File existence is the
+active status. Repository history provides recovery.
